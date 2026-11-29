@@ -80,6 +80,10 @@ jobs:
       env:
         CIBW_BUILD: cp311-macosx_x86_64
         CIBW_BUILD_VERBOSITY: "1"
+        # The gfortran runtime from setup-fortran on this runner (libgfortran,
+        # libquadmath) is built for macOS 15.0; delocate refuses to bundle it
+        # into a wheel tagged for an older target.
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
       with:
         output-dir: mac-wheels
     - name: Publish to PyPI
@@ -103,6 +107,8 @@ jobs:
       env:
         CIBW_BUILD: cp311-macosx_arm64
         CIBW_BUILD_VERBOSITY: "1"
+        # Same for arm64: the gfortran runtime here is built for macOS 14.0.
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
       with:
         output-dir: mac-wheels
     - name: Publish to PyPI
