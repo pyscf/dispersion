@@ -97,7 +97,9 @@ jobs:
 
   release-pypi-macos-arm64:
     name: Build wheels for Apple M chips
-    runs-on: macos-14
+    # macos-14 is retired ("The configuration 'macos-14-arm64-us-default'
+    # is not supported"); pyscf/pyscf moved the same job to macos-15 (#3655).
+    runs-on: macos-15
     steps:
     - uses: fortran-lang/setup-fortran@v1
       with:
@@ -111,8 +113,8 @@ jobs:
       env:
         CIBW_BUILD: cp311-macosx_arm64
         CIBW_BUILD_VERBOSITY: "1"
-        # Same for arm64: the gfortran runtime here is built for macOS 14.0.
-        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        # Same for arm64: the gfortran runtime on macos-15 is built for 15.0.
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
       with:
         output-dir: mac-wheels
     - name: Publish to PyPI
