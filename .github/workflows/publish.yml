@@ -73,7 +73,9 @@ jobs:
     - uses: fortran-lang/setup-fortran@v1
       with:
         compiler: gcc
-        version: latest
+        # Pinned: "latest" became GCC 16, which has no Homebrew bottle for
+        # Intel macOS, and the deployment target below follows the runtime.
+        version: 15
     - uses: actions/checkout@v4
     - name: Build wheels
       uses: pypa/cibuildwheel@v2.21.0
@@ -100,7 +102,9 @@ jobs:
     - uses: fortran-lang/setup-fortran@v1
       with:
         compiler: gcc
-        version: latest
+        # Pinned: "latest" became GCC 16, which has no Homebrew bottle for
+        # Intel macOS, and the deployment target below follows the runtime.
+        version: 15
     - uses: actions/checkout@v4
     - name: Build wheels
       uses: pypa/cibuildwheel@v2.21.0
